@@ -898,10 +898,9 @@ void mobyGetJointMatrix(Moby *moby, int jointIdx, MATRIX out);
 void mobyComputeJointWorldMatrix(Moby *moby, int jointIdx, MATRIX out);
 
 /*
- *
  */
 Moby *mobySpawnExplosion(u128 pos, int bCameraShake, int numMoonRock, int numSliver,
-                         int numMoltenRock, int numCloud, u16 numLines, u16 numPlumes, int bDistort,
+                         int numMoltenRock, int numCloud, u16 numLines, u16 numDebris, int bDistort,
                          int bShell, int bScreenFlash1, int bScreenFlash2, int bGroundRing, int bRandomRing,
                          int damageFlags, Moby *pPlatform, int colorCenterCore1, int colorCenterCore2, int colorMoonRock,
                          int colorMoonRockGlow, int colorSliver, int colorMoltenRock, int colorCloud,
