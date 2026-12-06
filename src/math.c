@@ -1,6 +1,78 @@
 #include "math.h"
 
 //--------------------------------------------------------
+u8 safeAddU8(u8 value, u64 amount)
+{
+  const u8 maximum = (u8)-1;
+  if (amount > (u64)maximum - value) return maximum;
+  return (u8)(value + amount);
+}
+
+//--------------------------------------------------------
+u16 safeAddU16(u16 value, u64 amount)
+{
+  const u16 maximum = (u16)-1;
+  if (amount > (u64)maximum - value) return maximum;
+  return (u16)(value + amount);
+}
+
+//--------------------------------------------------------
+u32 safeAddU32(u32 value, u64 amount)
+{
+  const u32 maximum = (u32)-1;
+  if (amount > (u64)maximum - value) return maximum;
+  return (u32)(value + amount);
+}
+
+//--------------------------------------------------------
+u64 safeAddU64(u64 value, u64 amount)
+{
+  const u64 maximum = (u64)-1;
+  if (amount > (u64)maximum - value) return maximum;
+  return (u64)(value + amount);
+}
+
+//--------------------------------------------------------
+s8 safeAddS8(s8 value, s64 amount)
+{
+  const s8 maximum = 0x7F;
+  const s8 minimum = -maximum - 1;
+  if (amount > 0 && value > (s64)maximum - amount) return maximum;
+  if (amount < 0 && value < (s64)minimum - amount) return minimum;
+  return (s8)((s64)value + amount);
+}
+
+//--------------------------------------------------------
+s16 safeAddS16(s16 value, s64 amount)
+{
+  const s16 maximum = 0x7FFF;
+  const s16 minimum = -maximum - 1;
+  if (amount > 0 && value > (s64)maximum - amount) return maximum;
+  if (amount < 0 && value < (s64)minimum - amount) return minimum;
+  return (s16)((s64)value + amount);
+}
+
+//--------------------------------------------------------
+s32 safeAddS32(s32 value, s64 amount)
+{
+  const s32 maximum = 0x7FFFFFFF;
+  const s32 minimum = -maximum - 1;
+  if (amount > 0 && value > (s64)maximum - amount) return maximum;
+  if (amount < 0 && value < (s64)minimum - amount) return minimum;
+  return (s32)((s64)value + amount);
+}
+
+//--------------------------------------------------------
+s64 safeAddS64(s64 value, s64 amount)
+{
+  const s64 maximum = 0x7FFFFFFFFFFFFFFFLL;
+  const s64 minimum = -maximum - 1;
+  if (amount > 0 && value > (s64)maximum - amount) return maximum;
+  if (amount < 0 && value < (s64)minimum - amount) return minimum;
+  return (s64)((s64)value + amount);
+}
+
+//--------------------------------------------------------
 // -- https://stackoverflow.com/a/28050328
 float cosf(float x)
 {

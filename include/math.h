@@ -14,6 +14,8 @@
 #ifndef _LIBDL_MATH_H_
 #define _LIBDL_MATH_H_
 
+#include <tamtypes.h>
+
 #include "common.h"
 
 //--------------------------------------------------------
@@ -34,6 +36,17 @@
 #ifndef CLAMP
 #define CLAMP(value, min, max) MIN(MAX((value), (min)), (max))
 #endif
+
+//--------------------------------------------------------
+// return the sum clamped to the result type range; amount may use the full u64/s64 range
+u8 safeAddU8(u8 value, u64 amount);
+u16 safeAddU16(u16 value, u64 amount);
+u32 safeAddU32(u32 value, u64 amount);
+u64 safeAddU64(u64 value, u64 amount);
+s8 safeAddS8(s8 value, s64 amount);
+s16 safeAddS16(s16 value, s64 amount);
+s32 safeAddS32(s32 value, s64 amount);
+s64 safeAddS64(s64 value, s64 amount);
 
 //--------------------------------------------------------
 float cosf(float theta);
